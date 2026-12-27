@@ -70,7 +70,7 @@
   }
 
   let state = loadState();
-  let activeSubTab = 'dashboard';
+  let activeSubTab = 'subjects';
   let activeTest = null;        // { kind, preset, title, questionIds, questions, answers, selfMarks, startedAt, durationSec, timerId, submitted, result }
   let activeInterview = null;   // Sunday AI interviewer session state
   let interviewTimerId = null;
@@ -1407,6 +1407,7 @@
 
     const dueCount = getDueRevisions().length;
     const tabs = [
+      { id: 'subjects', label: 'Subjects & Tests (22)' },
       { id: 'dashboard', label: 'Dashboard' },
       { id: 'apple', label: 'Apple SDE-1' },
       { id: 'bank', label: 'Question Bank' },
@@ -1418,7 +1419,8 @@
     ];
 
     let body = '';
-    if (activeSubTab === 'dashboard') body = renderDashboard();
+    if (activeSubTab === 'subjects') body = window.SUBJECT_TESTS ? window.SUBJECT_TESTS.renderHTML() : '<p>Loading subjects...</p>';
+    else if (activeSubTab === 'dashboard') body = renderDashboard();
     else if (activeSubTab === 'apple') body = renderApplePlan();
     else if (activeSubTab === 'bank') body = renderBank();
     else if (activeSubTab === 'daily') body = renderTestRunner('daily');
@@ -1452,6 +1454,9 @@
     `;
 
     bindEvents(root);
+    if (activeSubTab === 'subjects' && window.SUBJECT_TESTS) {
+      window.SUBJECT_TESTS.bind(root, render);
+    }
     const chatBox = document.getElementById('ivChatBox');
     if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
   }
