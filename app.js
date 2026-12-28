@@ -250,6 +250,8 @@
       renderDiscuss();
     } else if (view === 'interview') {
       if (window.INTERVIEW_APP) window.INTERVIEW_APP.render();
+    } else if (view === 'apple-ai') {
+      if (window.APPLE_AI_APP) window.APPLE_AI_APP.render();
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
